@@ -2,6 +2,17 @@
 
 A fully-featured Sudoku game built with [CMU Graphics](https://www.cs.cmu.edu/~112/notes/notes-graphics.html) as my term project for CMU 15-112 (Fundamentals of Programming and Computer Science), taken during a Summer 2024 session at Carnegie Mellon University. Runs offline as a desktop app with keyboard- or mouse-only play, a backtracking solver, and a hint system (obvious singles/tuples) rather than just a bare playable grid.
 
+**Recognition:** Selected for the CMU 15-112 term project showcase, to be used as an example for future semesters, with the Sudoku board generator implementation specifically highlighted.
+
+## How the board generator works
+
+The generator (`boards/loader.py`) builds new puzzles from 200 hand-entered boards across five levels (easy, medium, hard, expert, evil):
+
+- **Calibrated difficulty.** At startup, every loaded board is scored with a complexity metric: the number of obvious singles, pairs and triples available, divided by the number of empty cells. Each level gets a target range of mean ± one standard deviation of its boards' scores.
+- **New solution grids by symmetry.** A random seed board is solved with the backtracking solver, then shuffled 3–10 times by relabeling the digits and permuting rows within each band and columns within each stack. These are Sudoku symmetries, so every result is still a valid, complete grid.
+- **Carving to a level.** Starting from the shuffled solution, a backtracking search removes clues in random order, backing up whenever a removal makes the board harder than the level allows, until the score falls inside the target range.
+- **Transformed classics.** A lighter mode applies the same shuffle to a board from the chosen level and re-applies that board's original blank pattern, keeping its difficulty while changing every digit position.
+
 ## Features
 
 - Runs offline using the desktop-installed version of CMU Graphics
